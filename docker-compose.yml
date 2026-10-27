@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: erp_distribucion_db
+    environment:
+      POSTGRES_DB: erp_distribucion
+      POSTGRES_USER: distribucion_user
+      POSTGRES_PASSWORD: distribucion_dev_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_distribucion:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U distribucion_user -d erp_distribucion"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: erp_distribucion_api
+    environment:
+      DATABASE_URL: postgresql://distribucion_user:distribucion_dev_password@db:5432/erp_distribucion
+      USE_MOCK_ADAPTERS: "true"
+      SUNAT_EMULATOR_MODE: "offline"
+    ports:
+      - "8004:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: erp_distribucion_ui
+    environment:
+      VITE_API_URL: http://localhost:8004/api/v1
+    ports:
+      - "5174:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata_distribucion:
