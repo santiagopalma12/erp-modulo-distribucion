@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: ERP UNSA - API Módulo de Distribución y Despacho
+  version: 1.0.0
+  description: Contrato oficial de integración inter-módulos (Tribu 2 · Equipo 4) en FSI-2026C.
+paths:
+  /api/v1/despachos:
+    post:
+      summary: Registrar orden de despacho y validar capacidad vehicular (RE_VehCapSob)
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Despacho programado y evento Outbox registrado
+        "422":
+          description: Violación de regla de negocio (sobrecarga o licencia vencida)
+  /api/v1/despachos/{des_id}/estado:
+    get:
+      summary: Consultar estado actual y trazabilidad del despacho (solo lectura para Ventas/Almacén)
+      parameters:
+        - in: path
+          name: des_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Estado vigente del despacho y telemetría GPS
+  /api/v1/despachos/{des_id}/entrega-pod:
+    post:
+      summary: Registrar Prueba de Entrega (POD) con DNI, firma, foto y geocerca
+      responses:
+        "200":
+          description: Entrega conforme registrada y evento ENTREGA_CONFORME emitido

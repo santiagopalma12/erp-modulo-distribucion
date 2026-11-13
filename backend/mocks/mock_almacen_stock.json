@@ -1,0 +1,24 @@
+[
+  {
+    "ped_sol_cod": "PED-2026-0001",
+    "picking_completado": true,
+    "bultos": [
+      {
+        "bul_codigo_qr": "QR-BULTO-0001-A",
+        "peso_kg": 425.0,
+        "volumen_m3": 1.25
+      }
+    ]
+  },
+  {
+    "ped_sol_cod": "PED-2026-0002",
+    "picking_completado": true,
+    "bultos": [
+      {
+        "bul_codigo_qr": "QR-BULTO-0002-A",
+        "peso_kg": 1500.0,
+        "volumen_m3": 2.40
+      }
+    ]
+  }
+]

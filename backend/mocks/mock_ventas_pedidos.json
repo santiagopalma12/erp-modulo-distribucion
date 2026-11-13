@@ -1,0 +1,54 @@
+[
+  {
+    "ped_sol_cod": "PED-2026-0001",
+    "estado": "PAGADO",
+    "cliente_dni": "72458910",
+    "cliente_nombre": "María Fernanda Quispe Mamani",
+    "ubigeo_destino": "040103",
+    "dir_destino": "Av. Ejército 712, Cayma, Arequipa",
+    "latitud": -16.389120,
+    "longitud": -71.548210,
+    "comprobante_ref": "F001-00004521",
+    "items": [
+      {
+        "ped_item_id": "ITEM-101",
+        "descripcion": "Cemento Portland Tipo I x 42.5kg",
+        "cantidad": 10,
+        "peso_kg": 425.0,
+        "volumen_m3": 1.25
+      }
+    ]
+  },
+  {
+    "ped_sol_cod": "PED-2026-0002",
+    "estado": "PAGADO",
+    "cliente_dni": "45129873",
+    "cliente_nombre": "Constructora Sur Andino S.A.C.",
+    "ubigeo_destino": "040101",
+    "dir_destino": "Calle Santa Catalina 214, Cercado, Arequipa",
+    "latitud": -16.397840,
+    "longitud": -71.536920,
+    "comprobante_ref": "F001-00004522",
+    "items": [
+      {
+        "ped_item_id": "ITEM-201",
+        "descripcion": "Varillas de Acero Corrugado 1/2 pulg (Paquete)",
+        "cantidad": 5,
+        "peso_kg": 1500.0,
+        "volumen_m3": 2.40
+      }
+    ]
+  },
+  {
+    "ped_sol_cod": "PED-2026-0003",
+    "estado": "ANULADO",
+    "cliente_dni": "41002233",
+    "cliente_nombre": "Luis Alberto Paredes",
+    "ubigeo_destino": "040104",
+    "dir_destino": "Av. Aviación 1050, Cerro Colorado, Arequipa",
+    "latitud": -16.371200,
+    "longitud": -71.559800,
+    "comprobante_ref": "",
+    "items": []
+  }
+]
