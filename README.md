@@ -114,3 +114,21 @@ Cada commit describe un cambio concreto según la convención estándar. Ejemplo
 * `feat: conectar la interfaz con los servicios de despacho`
 * `test: comprobar la generacion de guia electronica y transicion de estados`
 * `fix: validar el formato de placa y licencia de conducir antes de registrar`
+
+---
+
+## Guía de Ejecución Rápida y Pruebas
+
+### 1. Levantar con Docker Compose
+```bash
+docker compose up --build
+```
+* API Backend: `http://localhost:8004/docs` (Swagger / OpenAPI)
+* Frontend React: `http://localhost:5174`
+* Base de Datos PostgreSQL 16: puerto `5434`
+
+### 2. Ejecutar Pruebas Unitarias e Integración
+```bash
+python3 -m unittest discover -s tests -v
+```
+
