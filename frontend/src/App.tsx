@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { IndicadoresPanel } from "./components/IndicadoresPanel";
+import { ModalIncidenciaPod } from "./components/ModalIncidenciaPod";
 import { PanelDespacho } from "./components/PanelDespacho";
 import { IndicadoresTribu, PedidoPendiente, Vehiculo } from "./types/distribucion";
 
@@ -42,29 +43,47 @@ export function App() {
 
   const handleConfirmar = (vehiculoId: number, pedidosSeleccionados: string[]) => {
     setIndicadores((prev) => ({ ...prev, enDespacho: prev.enDespacho + pedidosSeleccionados.length }));
-    setMensaje(`Despacho programado en vehículo #${vehiculoId} para ${pedidosSeleccionados.join(", ")} con GRE validada.`);
+    setMensaje(
+      `[OK] Despacho programado en vehículo #${vehiculoId} para ${pedidosSeleccionados.join(", ")} · GRE T001 emitida (CDR 0).`
+    );
+  };
+
+  const handlePod = (dni: string, nombre: string) => {
+    setIndicadores((prev) => ({ ...prev, completados: prev.completados + 1 }));
+    setMensaje(`[POD SELLADO] Entrega conforme registrada para ${nombre} (DNI ${dni}). Evento ENTREGA_CONFORME emitido.`);
+  };
+
+  const handleIncidencia = (motivo: string) => {
+    setIndicadores((prev) => ({ ...prev, incidencias: prev.incidencias + 1 }));
+    setMensaje(`[INCIDENCIA] Reporte registrado (${motivo}). Evento INCIDENCIA_REINTENTO enviado a Ventas.`);
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 p-6 max-w-6xl mx-auto">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-red-900">ERP UNSA · Módulo de Distribución y Despacho</h1>
-        <p className="text-sm text-slate-600">Tribu 2 (Ingresos) · Equipo 4 — Control Logístico y Trazabilidad SUNAT</p>
+    <div className="app-shell">
+      <header className="app-header">
+        <div>
+          <h1 className="app-title">ERP UNSA · Distribución y Despacho</h1>
+          <p className="app-subtitle">Tribu 2 (Ingresos) · Equipo 4 — Control Logístico y Trazabilidad SUNAT</p>
+        </div>
+        <span className="badge-mono mono">MODULO I4 · GRE UBL 2.1</span>
       </header>
 
       <IndicadoresPanel indicadores={indicadores} />
 
-      {mensaje && (
-        <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-medium">
-          {mensaje}
-        </div>
-      )}
+      {mensaje && <div className="banner-status mono">{mensaje}</div>}
 
-      <PanelDespacho
-        vehiculos={VEHICULOS_INICIALES}
-        pedidos={PEDIDOS_INICIALES}
-        onConfirmarDespacho={handleConfirmar}
-      />
+      <div className="main-grid">
+        <PanelDespacho
+          vehiculos={VEHICULOS_INICIALES}
+          pedidos={PEDIDOS_INICIALES}
+          onConfirmarDespacho={handleConfirmar}
+        />
+        <ModalIncidenciaPod
+          desCodigo="DES-2026-0001"
+          onRegistrarPod={handlePod}
+          onRegistrarIncidencia={handleIncidencia}
+        />
+      </div>
     </div>
   );
 }
